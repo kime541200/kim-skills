@@ -41,9 +41,9 @@ Done when every skill exists in exactly one place and no child `.gitignore` hide
 
 ## 6. Publish
 
-1. `git init` the root and `git add .`.
+1. If the root is not yet a git repo, run `git init`. Stage files with `git add .`.
 2. Show `git status -s` to the user (confirming no child directory or `.env` appears) and wait for confirmation of the file list.
-3. Commit, then `gh repo create <owner>/<name> --private --source=. --remote=origin --push`.
+3. Commit. If `origin` does not yet exist, run `gh repo create <owner>/<name> --<visibility> --source=. --remote=origin --push` using the visibility chosen in step 2 (default `--private`); otherwise confirm pushing to the existing `origin` before running `git push`.
 
 Done when the remote shows the commit and the report below is given.
 

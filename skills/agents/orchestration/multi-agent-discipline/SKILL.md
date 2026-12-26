@@ -1,7 +1,6 @@
 ---
 name: multi-agent-discipline
-description: Gate multi-agent delegation: decide single-agent vs. subagents, isolate roles, package structured handoffs, layer deterministic-first verification, or audit an agent pipeline for complexity, cost, or retry loops.
-disable-model-invocation: false
+description: Gate multi-agent delegation: decide single-agent vs. subagents, isolate roles, package structured handoffs, and layer deterministic-first verification.
 ---
 
 # Multi-Agent Discipline
@@ -24,7 +23,7 @@ When the necessity gate passes, assign each agent a single bounded responsibilit
 
 - Separate **generation**, **execution/testing**, and **adversarial review** into distinct roles rather than asking one subagent to build and grade its own work.
 - Define each role's exact input boundary, permitted tools, editable paths (or read-only constraint), and stop condition.
-- Remove any proposed agent whose removal does not degrade task completion, accuracy, or wall-clock speed on representative test cases.
+- Drop any proposed agent whose removal does not degrade task completion, accuracy, or wall-clock speed (and when designing a reusable pipeline, confirm necessity by ablation on representative test cases).
 
 Complete this step when every agent role has one non-overlapping job, explicit tool/path boundaries, and a finite stop condition.
 

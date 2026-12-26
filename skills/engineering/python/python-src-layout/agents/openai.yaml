@@ -1,5 +1,6 @@
 interface:
   display_name: "Python src-layout"
   short_description: "設計或遷移 Python 套件佈局並驗證安裝"
+  default_prompt: "使用 $python-src-layout 設計或遷移這個 Python 套件為 src-layout 並驗證安裝與測試。"
 policy:
   allow_implicit_invocation: false

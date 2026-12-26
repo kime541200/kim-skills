@@ -1,14 +1,20 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-MESSAGE="$1"
+MESSAGE="${1:-}"
+FIRST_LINE="${MESSAGE%%$'\n'*}"
 
-if [ -z "$MESSAGE" ]; then
-    MESSAGE=""
+# Ensure character (not byte) counting for UTF-8 subjects when a UTF-8 locale is available.
+if [[ "${LC_ALL:-${LC_CTYPE:-${LANG:-}}}" != *[Uu][Tt][Ff]*8* ]]; then
+    for loc in C.UTF-8 C.utf8 en_US.UTF-8; do
+        if locale -a 2>/dev/null | grep -qx "$loc"; then
+            unset LC_ALL
+            export LC_CTYPE="$loc"
+            break
+        fi
+    done
 fi
 
-FIRST_LINE=$(echo "$MESSAGE" | head -n 1)
-
-PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore)(\([a-z0-9._-]+\))?: [^[:space:]].*$"
+PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore)(\([a-zA-Z0-9._/-]+\))?!?: [^[:space:]].*$"
 
 if [[ ${#FIRST_LINE} -le 72 && "$FIRST_LINE" =~ $PATTERN && ! "$FIRST_LINE" =~ [[:space:]]$ && ! "$FIRST_LINE" =~ \.$ ]]; then
     echo "Valid commit message format"

@@ -10,7 +10,7 @@ Record **why** this session's changes were made as a project devlog. Git history
 
 ## 1. Inventory scope and rationale
 
-Identify this session's changes—its commits and uncommitted work—or the commit range the user specifies. Use `git log --stat` (and `git status --short` for uncommitted work) alone to group changes by topic.
+Identify this session's changes—its commits and uncommitted work—or the commit range the user specifies. Start with `git log --stat` (and `git status --short` for uncommitted work) to group changes by topic; inspect targeted diffs only when filenames alone are ambiguous.
 
 For each change group, collect its **grounded** rationale from the session (trigger, decisions, rejected alternatives, trade-offs, revisit triggers). Tag each group as **grounded** (explicitly established in this session) or **unexplained** (e.g., manual edits or commits whose motivation was never discussed).
 

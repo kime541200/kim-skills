@@ -12,9 +12,11 @@ List every operation performed and every explanation given, including detours: f
 
 Done when each item is tagged **verified** (actually run in this session with observed success) or **unverified** (only described, or run without confirming the result).
 
-## 2. Gate on unverified items
+## 2. Gate on unverified items and output path
 
-If any item is unverified, list them and ask the user whether to verify them before writing. Wait for the answer. Run, install, or change nothing for verification without that answer; follow the user's choice exactly.
+If any item is unverified or the output path is not yet specified, ask the user in a single prompt: list any unverified items (asking whether to verify them before writing) and ask for the destination path if missing. Wait for the answer. Run, install, or change nothing for verification without that answer; follow the user's choice exactly.
+
+Done when the destination path is fixed and every unverified item has a user decision (verify or leave marked unverified).
 
 ## 3. Generalize
 
@@ -30,11 +32,13 @@ Done when every command runs on a different instance by substituting placeholder
 
 ## 4. Write
 
-- **Location:** use the path the user gave; if none, ask. Before writing, read the neighbouring documents and follow their naming, numbering, structure, and language. Point to an existing document for background it already covers.
+- **Location:** use the path confirmed in step 2. Before writing, read the neighbouring documents and follow their naming, numbering, structure, and language. Point to an existing document for background it already covers.
 - **Language:** the user's conversation language.
 - **Name** the file and folder for the general task, never for the session's instance.
 - **Content**, in order: purpose and prerequisites; placeholder table; steps, each with its verification command and expected result; explanations (the *why* behind non-obvious behaviour); troubleshooting from the failures the session hit; command cheat sheet with placeholders.
 - Mark items the user chose to leave unverified as unverified in the manual.
+
+Done when the manual is written at the confirmed path, every step includes a verification command and expected result, and any unverified items are explicitly marked.
 
 ## 5. Report
 

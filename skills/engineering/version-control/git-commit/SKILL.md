@@ -1,7 +1,6 @@
 ---
 name: git-commit
 description: 建立 Git commit，或依 staged diff 草擬 commit message。
-disable-model-invocation: false
 ---
 
 # Git Commit
@@ -12,7 +11,7 @@ disable-model-invocation: false
 
 - 只要求訊息：只描述 staged diff，不 staging、不 commit；staged diff 為空時回報無暫存內容並停止，否則跳至步驟 3。
 - 要求提交：依使用者指定路徑、已 staged 內容或本次對話可明確識別的修改判定範圍（即使尚無 staged 內容，仍檢查未暫存與未追蹤改動）。需要加入未暫存改動時先看 `git diff --stat -M`，只對有實質內容改動或關鍵未追蹤檔案按需讀取 diff 或內容。
-- 範圍不明、混有無關改動或需更動使用者原有 staged 範圍時，展示差異後詢問：變更檔案超過約 10 個時，改以「目錄＋狀態」彙總呈現，僅單獨標出關鍵或疑似敏感檔案（使用者要求時再展開完整清單）。明確授權的範圍不重複索取同意。
+- 明確授權的範圍直接進入下一步，不先向使用者列出待提交檔案清單。只在範圍不明、混有無關改動或需更動使用者原有 staged 範圍時，簡要說明衝突點或以「目錄＋數量」彙總詢問（僅單獨標出關鍵或疑似敏感檔案）。
 
 完成條件：請求分支與提交範圍明確；訊息草稿分支不改動工作樹或 index。
 
@@ -46,4 +45,4 @@ Fallback type：`feat`、`fix`、`docs`、`style`、`refactor`、`perf`、`test`
 
 已授權提交時，將訊息寫入 repo 外的暫存檔（如 `/tmp`），執行 `git commit -F <message-file>` 並於完成後清理，不額外詢問訊息確認；使用者要求先審核訊息時才等候同意。commit 失敗時檢查原因，不宣稱成功或繞過 hooks。
 
-成功後檢查最新 commit 與 `git status --short`，回報 commit ID、subject 及剩餘改動。提交授權不包含 push。
+成功後檢查最新 commit 與 `git status --short`，只精簡回報 commit ID、subject，以及若有剩餘未提交改動時的簡要狀態（不逐一列出本次已提交檔案，除非使用者要求）。提交授權不包含 push。

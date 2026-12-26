@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 1. 檢查專案
 
-讀取 pyproject.toml、build backend、套件與 CLI entry points、測試及 CI 的安裝方式。沿用既有工具與依賴；區分單次腳本、應用程式與需打包的套件。src-layout 是佈局選擇，並非所有 Python 檔案都必須放在 src 下；需要評估 `src-layout` 與 `flat-layout` 取捨或免安裝直接執行特例時，先讀 `references/src-layout-vs-flat-layout.rst`。
+讀取 pyproject.toml、build backend、套件與 CLI entry points、測試及 CI 的安裝方式。沿用既有工具與依賴；區分單次腳本、應用程式與需打包的套件。src-layout 是佈局選擇，並非所有 Python 檔案都必須放在 src 下；需要評估 `src-layout` 與 `flat-layout` 取捨或免安裝直接執行特例時，先讀 [references/src-layout-vs-flat-layout.rst](references/src-layout-vs-flat-layout.rst)。
 
 完成條件：佈局變更在授權範圍內，且已識別受影響的安裝、import、CLI 與測試路徑。
 

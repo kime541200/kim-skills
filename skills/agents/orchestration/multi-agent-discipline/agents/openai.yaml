@@ -1,6 +1,0 @@
-interface:
-  display_name: "Multi-Agent Discipline"
-  short_description: "把關多 Agent 派工必要性、結構化交接與分層驗證"
-  default_prompt: "Use $multi-agent-discipline to gate multi-agent delegation and enforce structured handoffs and layered verification."
-policy:
-  allow_implicit_invocation: true

@@ -6,12 +6,8 @@ Personal agent skills, organized as an installable catalog for the open Agent Sk
 
 ### Agents
 
-- **Orchestration**
-  - `multi-agent-discipline` — gate multi-agent delegation and enforce structured handoffs and layered verification.
 - **Workspace**
   - `setup-home-repo` — turn a directory of sibling repos into a Home Repo for multi-repo agent work.
-- **Thinking**
-  - `ambitious-framing` — reframe tasks across altitude, depth, and breadth using Minerva Habits of Mind.
 
 ### Engineering
 
